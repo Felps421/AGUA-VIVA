@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÁGUA VIVA — Conscientização Ambiental Brasil</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --preto: #050a0e;
+  --azul-noite: #071520;
+  --azul: #0077b6;
+  --ciano: #00b4d8;
+  --verde: #00f5c4;
+  --alerta: #ff4d1c;
+  --amarelo: #ffd60a;
+  --branco: #f0f8ff;
+  --cinza: #8899aa;
+  --glass: rgba(0,180,216,0.06);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+/* CURSOR CUSTOMIZADO */
+body {
+  background: var(--preto);
+  color: var(--branco);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--ciano);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s, background 0.3s;
+  mix-blend-mode: screen;
+}
+#cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(0,180,216,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.15s ease;
+  mix-blend-mode: screen;
+}
+
+/* PARTÍCULAS */
+#particles-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.2rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(20px);
+  background: rgba(5,10,14,0.7);
+  border-bottom: 1px solid rgba(0,180,216,0.1);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.1em;
+  background: linear-gradient(90deg, var(--ciano), var(--verde));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.nav-btn {
+  position: relative;
+  padding: 0.5rem 1.4rem;
+  border: none;
+  border-radius: 100px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: none;
+  text-decoration: none;
+  transition: all 0.3s;
+  overflow: hidden;
+}
+
+.nav-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--ciano), var(--verde));
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 100px;
+}
+
+.nav-btn span { position: relative; z-index: 1; }
+
+.nav-btn.problemas {
+  background: rgba(255,77,28,0.15);
+  border: 1px solid var(--alerta);
+  color: var(--alerta);
+}
+.nav-btn.problemas:hover { background: var(--alerta); color: var(--preto); border-color: var(--alerta); }
+
+.nav-btn.solucoes {
+  background: rgba(0,245,196,0.1);
+  border: 1px solid var(--verde);
+  color: var(--verde);
+}
+.nav-btn.solucoes:hover { background: var(--verde); color: var(--preto); border-color: var(--verde); }
+
+.nav-btn.publico {
+  background: rgba(255,214,10,0.1);
+  border: 1px solid var(--amarelo);
+  color: var(--amarelo);
+}
+.nav-btn.publico:hover { background: var(--amarelo); color: var(--preto); border-color: var(--amarelo); }
+
+.nav-btn.investidor {
+  background: linear-gradient(135deg, var(--ciano), var(--verde));
+  color: var(--preto);
+  font-weight: 800;
+  border: none;
+  box-shadow: 0 0 20px rgba(0,245,196,0.3);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%,100% { box-shadow: 0 0 20px rgba(0,245,196,0.3); }
+  50% { box-shadow: 0 0 40px rgba(0,245,196,0.6), 0 0 60px rgba(0,180,216,0.3); }
+}
+
+/* HERO */
+#home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 6rem 2rem 4rem;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(0,119,182,0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(0,245,196,0.08) 0%, transparent 60%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.hero-text { position: relative; }
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--ciano);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.hero-tag::before {
+  content: '';
+  display: block;
+  width: 8px; height: 8px;
+  background: var(--ciano);
+  border-radius: 50%;
+  animation: blink 1.5s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+}
+
+.hero-title .line1 { color: var(--branco); }
+.hero-title .line2 {
+  background: linear-gradient(90deg, var(--alerta), var(--amarelo));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-title .line3 {
+  background: linear-gradient(90deg, var(--ciano), var(--verde));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  color: var(--cinza);
+  line-height: 1.8;
+  max-width: 400px;
+  font-weight: 400;
+  margin-bottom: 2.5rem;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  padding: 0.9rem 2rem;
+  background: linear-gradient(135deg, var(--azul), var(--ciano));
+  border: none;
+  border-radius: 4px;
+  color: var(--preto);
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(0,180,216,0.4);
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%;
+  width: 50%; height: 200%;
+  background: rgba(255,255,255,0.3);
+  transform: skewX(-20deg);
+  transition: left 0.5s;
+}
+.btn-primary:hover::after { left: 150%; }
+
+.btn-ghost {
+  padding: 0.9rem 2rem;
+  background: transparent;
+  border: 1px solid rgba(0,180,216,0.3);
+  border-radius: 4px;
+  color: var(--ciano);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: none;
+  transition: all 0.3s;
+}
+.btn-ghost:hover {
+  background: rgba(0,180,216,0.1);
+  border-color: var(--ciano);
+  transform: translateY(-3px);
+}
+
+/* WATER VISUAL */
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 480px;
+}
+
+.water-orb {
+  position: relative;
+  width: 320px;
+  height: 320px;
+}
+
+.orb-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid;
+  animation: orbit linear infinite;
+}
+.orb-ring:nth-child(1) {
+  inset: -30px;
+  border-color: rgba(0,180,216,0.2);
+  animation-duration: 15s;
+}
+.orb-ring:nth-child(2) {
+  inset: -60px;
+  border-color: rgba(0,245,196,0.1);
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+.orb-ring:nth-child(3) {
+  inset: -90px;
+  border-color: rgba(0,119,182,0.08);
+  animation-duration: 30s;
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.orb-dot {
+  position: absolute;
+  width: 8px; height: 8px;
+  background: var(--ciano);
+  border-radius: 50%;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px var(--ciano);
+}
+
+.orb-main {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%,
+    rgba(0,180,216,0.4) 0%,
+    rgba(0,119,182,0.6) 40%,
+    rgba(5,10,14,0.9) 100%);
+  border: 1px solid rgba(0,180,216,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 60px rgba(0,180,216,0.15),
+    0 0 60px rgba(0,119,182,0.2);
+  animation: orb-breathe 4s ease-in-out infinite;
+}
+
+@keyframes orb-breathe {
+  0%,100% { box-shadow: inset 0 0 60px rgba(0,180,216,0.15), 0 0 60px rgba(0,119,182,0.2); }
+  50% { box-shadow: inset 0 0 80px rgba(0,180,216,0.25), 0 0 100px rgba(0,119,182,0.35); }
+}
+
+.orb-stat {
+  text-align: center;
+  z-index: 2;
+}
+.orb-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem;
+  background: linear-gradient(135deg, var(--ciano), var(--verde));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.orb-text {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.orb-wave {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, transparent, rgba(0,119,182,0.4));
+  border-radius: 0 0 50% 50%;
+  animation: wave-sway 3s ease-in-out infinite;
+}
+@keyframes wave-sway {
+  0%,100%{ transform: scaleX(1.05) translateY(0); }
+  50%{ transform: scaleX(0.95) translateY(5px); }
+}
+
+/* FLOATING CARDS */
+.float-card {
+  position: absolute;
+  background: rgba(5,10,14,0.85);
+  backdrop-filter: blur(20px);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(0,180,216,0.15);
+  min-width: 150px;
+  animation: float-anim ease-in-out infinite;
+}
+@keyframes float-anim {
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-10px); }
+}
+.float-card:nth-child(5) { top: 10%; right: -10%; animation-duration: 3.5s; }
+.float-card:nth-child(6) { bottom: 15%; left: -15%; animation-duration: 4.5s; animation-delay: 1s; }
+.float-card:nth-child(7) { top: 50%; right: -15%; animation-duration: 5s; animation-delay: 0.5s; }
+
+.fc-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--cinza);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.fc-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.fc-value.danger { color: var(--alerta); }
+.fc-value.warn { color: var(--amarelo); }
+.fc-value.good { color: var(--verde); }
+
+/* STATS BAR */
+.stats-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  overflow: hidden;
+  border-top: 1px solid rgba(0,180,216,0.1);
+  border-bottom: 1px solid rgba(0,180,216,0.1);
+}
+
+.stat-block {
+  flex: 1;
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  background: rgba(0,180,216,0.02);
+  border-right: 1px solid rgba(0,180,216,0.08);
+  transition: background 0.4s;
+  overflow: hidden;
+}
+.stat-block:last-child { border-right: none; }
+.stat-block:hover { background: rgba(0,180,216,0.06); }
+.stat-block::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ciano), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.stat-block:hover::after { transform: scaleX(1); }
+
+.sn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem;
+  background: linear-gradient(135deg, var(--ciano), var(--verde));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  display: block;
+}
+.sn.red { background: linear-gradient(135deg, var(--alerta), var(--amarelo)); -webkit-background-clip: text; background-clip: text; }
+
+.sl {
+  font-size: 0.8rem;
+  color: var(--cinza);
+  margin-top: 0.5rem;
+  font-weight: 400;
+}
+
+/* SECTION WRAPPER */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 7rem 3rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 5rem;
+}
+.section-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 8rem;
+  line-height: 1;
+  opacity: 0.06;
+  color: var(--ciano);
+  flex-shrink: 0;
+  margin-top: -1.5rem;
+}
+.section-info {}
+.section-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ciano);
+  margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.section-desc {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--cinza);
+  max-width: 500px;
+  line-height: 1.8;
+}
+
+/* PROBLEMA CARDS */
+#problemas { background: radial-gradient(ellipse 60% 50% at 20% 50%, rgba(255,77,28,0.05) 0%, transparent 70%); }
+
+.prob-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.prob-card {
+  position: relative;
+  padding: 2rem;
+  border-radius: 2px;
+  border: 1px solid rgba(255,77,28,0.15);
+  background: rgba(255,77,28,0.04);
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: none;
+}
+.prob-card:hover {
+  border-color: rgba(255,77,28,0.4);
+  background: rgba(255,77,28,0.08);
+  transform: translateY(-5px);
+}
+.prob-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 0;
+  background: var(--alerta);
+  transition: height 0.4s;
+}
+.prob-card:hover::before { height: 100%; }
+
+.prob-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(255,77,28,0.4));
+}
+.prob-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  color: var(--branco);
+}
+.prob-text {
+  font-size: 0.85rem;
+  color: var(--cinza);
+  line-height: 1.7;
+}
+.prob-stat {
+  margin-top: 1.2rem;
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--alerta);
+  background: rgba(255,77,28,0.1);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255,77,28,0.2);
+}
+
+/* SOLUCAO CARDS */
+#solucoes { background: radial-gradient(ellipse 60% 50% at 80% 50%, rgba(0,245,196,0.05) 0%, transparent 70%); }
+
+.sol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.sol-card {
+  position: relative;
+  padding: 2.5rem;
+  border-radius: 2px;
+  border: 1px solid rgba(0,245,196,0.12);
+  background: rgba(0,245,196,0.03);
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: none;
+}
+.sol-card:hover {
+  border-color: rgba(0,245,196,0.35);
+  background: rgba(0,245,196,0.07);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(0,245,196,0.1);
+}
+
+.sol-card::after {
+  content: '';
+  position: absolute;
+  top: -50%; right: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(0,245,196,0.05) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.sol-card:hover::after { opacity: 1; }
+
+.sol-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  color: rgba(0,245,196,0.08);
+  line-height: 1;
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+}
+.sol-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+.sol-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
+  color: var(--verde);
+}
+.sol-text {
+  font-size: 0.85rem;
+  color: var(--cinza);
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+}
+.sol-tag {
+  margin-top: 1.2rem;
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--verde);
+  background: rgba(0,245,196,0.08);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  border: 1px solid rgba(0,245,196,0.2);
+  position: relative;
+  z-index: 1;
+}
+
+/* PUBLICO */
+#publico { background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(255,214,10,0.04) 0%, transparent 70%); }
+
+.pub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.pub-card {
+  padding: 2rem;
+  border-radius: 2px;
+  border: 1px solid rgba(255,214,10,0.12);
+  background: rgba(255,214,10,0.03);
+  transition: all 0.4s;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+}
+.pub-card:hover {
+  border-color: rgba(255,214,10,0.3);
+  background: rgba(255,214,10,0.06);
+  transform: translateY(-5px);
+}
+.pub-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--amarelo), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.pub-card:hover::before { transform: scaleX(1); }
+
+.pub-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+.pub-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--amarelo);
+  margin-bottom: 0.8rem;
+}
+.pub-text {
+  font-size: 0.82rem;
+  color: var(--cinza);
+  line-height: 1.7;
+}
+.pub-role {
+  margin-top: 1rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: rgba(255,214,10,0.6);
+  letter-spacing: 0.1em;
+}
+
+/* PITCH / INVESTIDOR */
+#investidor {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,119,182,0.15) 0%, transparent 70%);
+  text-align: center;
+  padding: 8rem 3rem;
+}
+
+.pitch-box {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.pitch-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.95;
+  margin-bottom: 2rem;
+}
+.pitch-title .t1 { color: var(--branco); display: block; }
+.pitch-title .t2 {
+  display: block;
+  background: linear-gradient(90deg, var(--ciano), var(--verde));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pitch-desc {
+  font-size: 1rem;
+  color: var(--cinza);
+  line-height: 1.8;
+  max-width: 550px;
+  margin: 0 auto 3rem;
+}
+
+.pitch-metrics {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+.pm {
+  text-align: center;
+}
+.pm-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--ciano), var(--verde));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.pm-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--cinza);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pitch-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 3rem;
+  background: linear-gradient(135deg, var(--azul), var(--ciano));
+  border: none;
+  border-radius: 4px;
+  color: var(--preto);
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: none;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: pitch-pulse 3s ease-in-out infinite;
+}
+@keyframes pitch-pulse {
+  0%,100%{ box-shadow: 0 0 30px rgba(0,180,216,0.3), 0 0 60px rgba(0,180,216,0.1); }
+  50%{ box-shadow: 0 0 60px rgba(0,180,216,0.5), 0 0 100px rgba(0,245,196,0.2); }
+}
+.pitch-cta:hover { transform: translateY(-4px) scale(1.02); }
+.pitch-cta::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%;
+  width: 50%; height: 200%;
+  background: rgba(255,255,255,0.3);
+  transform: skewX(-20deg);
+  transition: left 0.5s;
+}
+.pitch-cta:hover::after { left: 150%; }
+
+/* TICKER */
+.ticker-wrap {
+  overflow: hidden;
+  padding: 1rem 0;
+  background: rgba(0,180,216,0.05);
+  border-top: 1px solid rgba(0,180,216,0.1);
+  border-bottom: 1px solid rgba(0,180,216,0.1);
+  position: relative;
+  z-index: 1;
+}
+.ticker {
+  display: flex;
+  white-space: nowrap;
+  animation: ticker-scroll 30s linear infinite;
+}
+.ticker-item {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--ciano);
+  padding: 0 2rem;
+  opacity: 0.6;
+}
+.ticker-sep { color: var(--verde); opacity: 0.4; }
+@keyframes ticker-scroll {
+  0%{ transform: translateX(0); }
+  100%{ transform: translateX(-50%); }
+}
+
+/* FOOTER */
+footer {
+  position: relative;
+  z-index: 1;
+  padding: 3rem;
+  text-align: center;
+  border-top: 1px solid rgba(0,180,216,0.08);
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  letter-spacing: 0.1em;
+  background: linear-gradient(90deg, var(--ciano), var(--verde));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+.footer-text {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--cinza);
+  letter-spacing: 0.1em;
+}
+
+/* REVEAL ANIMATION */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--preto); }
+::-webkit-scrollbar-thumb { background: var(--ciano); border-radius: 2px; }
+
+@media (max-width: 768px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 0.3rem; }
+  .nav-btn { padding: 0.4rem 0.8rem; font-size: 0.65rem; }
+  .section { padding: 5rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ÁGUA VIVA</div>
+  <ul class="nav-links">
+    <li><a href="#problemas" class="nav-btn problemas"><span>⚠ Problemas</span></a></li>
+    <li><a href="#solucoes" class="nav-btn solucoes"><span>✦ Soluções</span></a></li>
+    <li><a href="#publico" class="nav-btn publico"><span>◈ Público</span></a></li>
+    <li><a href="#investidor" class="nav-btn investidor"><span>→ Pitch</span></a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid container">
+    <div class="hero-text">
+      <div class="hero-tag">Brasil · 2025 · Urgência ambiental</div>
+      <h1 class="hero-title">
+        <span class="line1">A CRISE</span>
+        <span class="line2">DA ÁGUA</span>
+        <span class="line3">É AGORA</span>
+      </h1>
+      <p class="hero-desc">80% do esgoto brasileiro vai direto para rios e oceanos sem tratamento. Isso é hoje. Mas existem soluções — e elas precisam de pessoas como você.</p>
+      <div class="hero-cta">
+        <a href="#problemas" class="btn-primary">Ver o problema</a>
+        <a href="#solucoes" class="btn-ghost">Ver soluções →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="water-orb">
+        <div class="orb-ring"><div class="orb-dot"></div></div>
+        <div class="orb-ring"><div class="orb-dot" style="background:var(--verde);box-shadow:0 0 10px var(--verde)"></div></div>
+        <div class="orb-ring"></div>
+        <div class="orb-main">
+          <div class="orb-wave"></div>
+          <div class="orb-stat">
+            <div class="orb-number">2B</div>
+            <div class="orb-text">sem água potável</div>
+          </div>
+        </div>
+      </div>
+      <div class="float-card">
+        <div class="fc-label">Rios poluídos BR</div>
+        <div class="fc-value danger">72%</div>
+      </div>
+      <div class="float-card">
+        <div class="fc-label">Sem saneamento</div>
+        <div class="fc-value warn">100M</div>
+      </div>
+      <div class="float-card">
+        <div class="fc-label">Meta 2033</div>
+        <div class="fc-value good">99%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">POLUIÇÃO HÍDRICA</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">RIO TIETÊ EM RECUPERAÇÃO</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">100 MILHÕES SEM SANEAMENTO</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">NANOTECNOLOGIA FILTRA VÍRUS</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">FITORREMEDIAÇÃO NATURAL</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">IA MONITORA RIOS EM TEMPO REAL</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">MARCO LEGAL DO SANEAMENTO 2020</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">PURIFICAÇÃO SOLAR SEM ENERGIA</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">POLUIÇÃO HÍDRICA</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">RIO TIETÊ EM RECUPERAÇÃO</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">100 MILHÕES SEM SANEAMENTO</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">NANOTECNOLOGIA FILTRA VÍRUS</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">FITORREMEDIAÇÃO NATURAL</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">IA MONITORA RIOS EM TEMPO REAL</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">MARCO LEGAL DO SANEAMENTO 2020</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">PURIFICAÇÃO SOLAR SEM ENERGIA</span><span class="ticker-sep"> ✦ </span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-block reveal">
+    <span class="sn red">80%</span>
+    <div class="sl">do esgoto sem tratamento no Brasil</div>
+  </div>
+  <div class="stat-block reveal">
+    <span class="sn red">100M</span>
+    <div class="sl">brasileiros sem saneamento básico</div>
+  </div>
+  <div class="stat-block reveal">
+    <span class="sn">2B</span>
+    <div class="sl">pessoas sem água potável no mundo</div>
+  </div>
+  <div class="stat-block reveal">
+    <span class="sn">R$700Bi</span>
+    <div class="sl">investimento necessário até 2033</div>
+  </div>
+</div>
+
+<!-- PROBLEMAS -->
+<section id="problemas" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">01</div>
+      <div class="section-info">
+        <div class="section-tag">// Diagnóstico</div>
+        <h2 class="section-title">OS PROBLEMAS<br>NO BRASIL</h2>
+        <p class="section-desc">Conheça as principais causas da poluição hídrica no território brasileiro e seus impactos diretos na população.</p>
+      </div>
+    </div>
+    <div class="prob-grid">
+      <div class="prob-card reveal">
+        <span class="prob-icon">🏭</span>
+        <h3 class="prob-title">Despejo Industrial</h3>
+        <p class="prob-text">Indústrias descartam metais pesados, solventes e produtos químicos diretamente em rios sem tratamento adequado, contaminando lençóis freáticos e tornando a água imprópria para consumo.</p>
+        <span class="prob-stat">↑ 40% dos rios afetados</span>
+      </div>
+      <div class="prob-card reveal">
+        <span class="prob-icon">🚽</span>
+        <h3 class="prob-title">Esgoto sem Tratamento</h3>
+        <p class="prob-text">No Brasil, apenas 55% do esgoto coletado recebe tratamento. O restante vai direto para rios, lagos e oceanos, espalhando doenças como hepatite A, cólera e leptospirose.</p>
+        <span class="prob-stat">↑ 45% sem coleta de esgoto</span>
+      </div>
+      <div class="prob-card reveal">
+        <span class="prob-icon">🌾</span>
+        <h3 class="prob-title">Agrotóxicos</h3>
+        <p class="prob-text">O Brasil é um dos maiores consumidores mundiais de agrotóxicos. Defensivos agrícolas infiltram-se no solo e chegam a rios e aquíferos, causando contaminação crônica difícil de reverter.</p>
+        <span class="prob-stat">↑ 1º lugar no uso de agrotóxico</span>
+      </div>
+      <div class="prob-card reveal">
+        <span class="prob-icon">🗑️</span>
+        <h3 class="prob-title">Lixo e Plástico</h3>
+        <p class="prob-text">Toneladas de resíduos sólidos — incluindo microplásticos — chegam aos corpos d'água por falta de coleta e descarte correto, afetando ecossistemas e contaminando a cadeia alimentar.</p>
+        <span class="prob-stat">↑ 40% das cidades sem aterro</span>
+      </div>
+      <div class="prob-card reveal">
+        <span class="prob-icon">🌳</span>
+        <h3 class="prob-title">Desmatamento</h3>
+        <p class="prob-text">A remoção de mata ciliar (vegetação às margens dos rios) causa erosão, assoreamento e piora a qualidade da água. Na Amazônia, isso ameaça o maior reservatório de água doce do planeta.</p>
+        <span class="prob-stat">↑ 60% das matas ciliares destruídas</span>
+      </div>
+      <div class="prob-card reveal">
+        <span class="prob-icon">⚗️</span>
+        <h3 class="prob-title">Garimpo Ilegal</h3>
+        <p class="prob-text">O garimpo ilegal libera mercúrio nos rios da Amazônia, contaminando peixe e água. O Rio Tapajós e territórios Yanomami já sofrem impactos severos à saúde humana e ambiental.</p>
+        <span class="prob-stat">↑ 200 ton de mercúrio/ano</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCOES -->
+<section id="solucoes" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">02</div>
+      <div class="section-info">
+        <div class="section-tag">// Tecnologia & Ciência</div>
+        <h2 class="section-title">SOLUÇÕES<br>REAIS</h2>
+        <p class="section-desc">Tecnologias modernas e abordagens científicas que já estão sendo usadas no Brasil e no mundo para reverter a poluição hídrica.</p>
+      </div>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-card reveal">
+        <div class="sol-num">01</div>
+        <span class="sol-icon">🔬</span>
+        <h3 class="sol-title">Nanotecnologia</h3>
+        <p class="sol-text">Membranas com estruturas nanométricas filtram vírus, bactérias, metais pesados e microplásticos com eficiência superior aos filtros convencionais. Pesquisadores da USP já desenvolvem versões nacionais de baixo custo.</p>
+        <span class="sol-tag">↗ Em pesquisa no Brasil</span>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-num">02</div>
+        <span class="sol-icon">🤖</span>
+        <h3 class="sol-title">IA + Sensores IoT</h3>
+        <p class="sol-text">Sensores inteligentes instalados em rios monitoram pH, turbidez, metais e bactérias em tempo real. A IA detecta anomalias e alerta autoridades antes que a contaminação se espalhe. Já usado na ANA (Agência Nacional de Águas).</p>
+        <span class="sol-tag">↗ Implementado pela ANA</span>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-num">03</div>
+        <span class="sol-icon">🌿</span>
+        <h3 class="sol-title">Fitorremediação</h3>
+        <p class="sol-text">Plantas como o aguapé, macrófitas e vetiver absorvem naturalmente metais pesados e nutrientes em excesso da água. Projetos em cidades como Manaus e Curitiba já usam jardins filtrantes para tratar esgoto de forma sustentável.</p>
+        <span class="sol-tag">↗ Projeto Manaus & Curitiba</span>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-num">04</div>
+        <span class="sol-icon">☀️</span>
+        <h3 class="sol-title">Purificação Solar (SODIS)</h3>
+        <p class="sol-text">Usa a radiação UV do sol para eliminar 99% das bactérias e vírus sem consumir energia elétrica. Ideal para comunidades rurais e ribeirinhas. A ONG ISF Brasil já capacita comunidades do Nordeste com essa técnica.</p>
+        <span class="sol-tag">↗ ONG ISF no Nordeste</span>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-num">05</div>
+        <span class="sol-icon">⚡</span>
+        <h3 class="sol-title">Eletrocoagulação</h3>
+        <p class="sol-text">Corrente elétrica de baixa potência cria campos que atraem e agrupam partículas poluentes, separando-as da água com alta eficiência. Startups brasileiras como a WaterBR já oferecem sistemas modulares para pequenas indústrias.</p>
+        <span class="sol-tag">↗ Startups brasileiras</span>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-num">06</div>
+        <span class="sol-icon">🏗️</span>
+        <h3 class="sol-title">Marco Legal do Saneamento</h3>
+        <p class="sol-text">Aprovado em 2020, o Marco Legal do Saneamento (Lei 14.026) exige que 99% dos brasileiros tenham água tratada e 90% coleta de esgoto até 2033, abrindo R$700 bilhões em investimentos privados no setor.</p>
+        <span class="sol-tag">↗ Lei Federal 2020</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICO -->
+<section id="publico" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">03</div>
+      <div class="section-info">
+        <div class="section-tag">// Quem precisa saber</div>
+        <h2 class="section-title">QUEM É<br>O PÚBLICO</h2>
+        <p class="section-desc">A crise da água afeta a todos — mas cada grupo tem um papel específico na solução.</p>
+      </div>
+    </div>
+    <div class="pub-grid">
+      <div class="pub-card reveal">
+        <span class="pub-icon">👶</span>
+        <h3 class="pub-title">Crianças e Jovens</h3>
+        <p class="pub-text">São os mais afetados por doenças de veiculação hídrica. E também são os agentes de mudança de hábito dentro de casa — sensibilizando famílias inteiras para o consumo consciente e descarte correto.</p>
+        <div class="pub-role">PAPEL → Agentes de mudança</div>
+      </div>
+      <div class="pub-card reveal">
+        <span class="pub-icon">🏙️</span>
+        <h3 class="pub-title">Comunidades Periféricas</h3>
+        <p class="pub-text">As mais vulneráveis à falta de saneamento. Nas favelas e periferias, o esgoto a céu aberto, a falta de água encanada e as enchentes são realidade diária. Precisam de soluções acessíveis e urgentes.</p>
+        <div class="pub-role">PAPEL → Prioridade de atendimento</div>
+      </div>
+      <div class="pub-card reveal">
+        <span class="pub-icon">🌾</span>
+        <h3 class="pub-title">Agricultores</h3>
+        <p class="pub-text">Responsáveis pelo uso de agrotóxicos e irrigação inadequada. Com tecnologia de agricultura de precisão e manejo sustentável, podem reduzir drasticamente a contaminação dos lençóis freáticos.</p>
+        <div class="pub-role">PAPEL → Redução de contaminantes</div>
+      </div>
+      <div class="pub-card reveal">
+        <span class="pub-icon">🏭</span>
+        <h3 class="pub-title">Indústrias</h3>
+        <p class="pub-text">Maiores poluidoras, mas também com maior capacidade de investimento em tecnologia limpa. A adoção de sistemas de reuso de água e tratamento efluentes é obrigatória por lei — mas ainda subvigiliada.</p>
+        <div class="pub-role">PAPEL → Tratamento de efluentes</div>
+      </div>
+      <div class="pub-card reveal">
+        <span class="pub-icon">🏛️</span>
+        <h3 class="pub-title">Poder Público</h3>
+        <p class="pub-text">Responsável pela regulação, fiscalização e investimento em infraestrutura de saneamento. O Marco Legal criou o ambiente, mas a execução depende de prefeituras e governos estaduais comprometidos.</p>
+        <div class="pub-role">PAPEL → Regulação e investimento</div>
+      </div>
+      <div class="pub-card reveal">
+        <span class="pub-icon">💼</span>
+        <h3 class="pub-title">Investidores e Empresas</h3>
+        <p class="pub-text">O mercado de saneamento e tecnologia hídrica no Brasil movimenta bilhões. Empresas ESG e fundos de impacto têm aqui uma oportunidade real de retorno financeiro com impacto social e ambiental mensurável.</p>
+        <div class="pub-role">PAPEL → Financiamento e inovação</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTIDOR PITCH -->
+<section id="investidor" class="section">
+  <div class="container">
+    <div class="pitch-box">
+      <div class="section-tag" style="margin-bottom:1.5rem;" >// Pitch para investidor</div>
+      <h2 class="pitch-title reveal">
+        <span class="t1">INVISTA NO</span>
+        <span class="t2">FUTURO DA ÁGUA</span>
+      </h2>
+      <p class="pitch-desc reveal">
+        O mercado de saneamento no Brasil é o maior vazio de infraestrutura do país. Com o Marco Legal aberto, quem entrar agora garante posição num setor que vai movimentar R$700 bilhões nos próximos 10 anos.
+      </p>
+      <div class="pitch-metrics reveal">
+        <div class="pm">
+          <div class="pm-val">R$700Bi</div>
+          <div class="pm-label">Mercado aberto</div>
+        </div>
+        <div class="pm">
+          <div class="pm-val">2033</div>
+          <div class="pm-label">Meta federal</div>
+        </div>
+        <div class="pm">
+          <div class="pm-val">100M</div>
+          <div class="pm-label">Usuários potenciais</div>
+        </div>
+        <div class="pm">
+          <div class="pm-val">ESG</div>
+          <div class="pm-label">Impacto mensurável</div>
+        </div>
+      </div>
+      <a href="#home" class="pitch-cta reveal">
+        ◈ Apoie esse projeto
+        <span style="opacity:0.6;font-size:0.8rem;">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ÁGUA VIVA</div>
+  <p class="footer-text">conscientização ambiental · brasil · 2025 · poluição hídrica & soluções</p>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx - 6 + 'px';
+  cursor.style.top  = my - 6 + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx - 20) * 0.12;
+  ry += (my - ry - 20) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2)';
+    ring.style.transform = 'scale(1.5)';
+    ring.style.borderColor = 'rgba(0,245,196,0.6)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    ring.style.transform = 'scale(1)';
+    ring.style.borderColor = 'rgba(0,180,216,0.5)';
+  });
+});
+
+// PARTICLES
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+const particles = [];
+for (let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.5 + 0.3,
+    dx: (Math.random() - 0.5) * 0.3,
+    dy: -Math.random() * 0.5 - 0.1,
+    alpha: Math.random() * 0.5 + 0.1,
+    color: Math.random() > 0.5 ? '0,180,216' : '0,245,196'
+  });
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+    ctx.fill();
+    p.x += p.dx;
+    p.y += p.dy;
+    if (p.y < -5) { p.y = canvas.height + 5; p.x = Math.random() * canvas.width; }
+    if (p.x < -5) p.x = canvas.width + 5;
+    if (p.x > canvas.width + 5) p.x = -5;
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// SCROLL REVEAL
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => io.observe(el));
+
+// SMOOTH NAV
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// COUNTER ANIMATION
+function animateCounters() {
+  document.querySelectorAll('.sn').forEach(el => {
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        el.style.animation = 'fade-in 0.6s ease both';
+        observer.disconnect();
+      }
+    });
+    observer.observe(el);
+  });
+}
+animateCounters();
+</script>
+</body>
+</html>
